@@ -35,5 +35,5 @@ show_board <- function(tracker) {
 }
 
 # test matrix
-tracker <- matrix(F, nrow = 5, ncol = 5)
-show_board(tracker)
+# tracker <- matrix(F, nrow = 5, ncol = 5)
+# show_board(tracker)
