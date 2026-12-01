@@ -16,7 +16,7 @@ show_board <- function(tracker) {
   # check if value in tracker is T (question already answered), replace with ---
   board[tracker] <- "---"
   
-  # set column names and hide row names
+  # set column names and hide row
   colnames(board) <- c("History", "Sports", "Locations", "Food", "Misc")
   rownames(board) <- rep("", 5)
   
@@ -29,10 +29,11 @@ show_board <- function(tracker) {
   }
   colnames(board) <- headers
   
-  # print the board without quotations
-  noquote(board)
+  # print the board without quotations + skip a line
+  print(noquote(board))
+  cat("\n")
 }
 
 # test matrix
-tracker <- matrix(F, nrow = 5, ncol = 5)   # nothing answered yet
+tracker <- matrix(F, nrow = 5, ncol = 5)
 show_board(tracker)
