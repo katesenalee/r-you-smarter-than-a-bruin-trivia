@@ -53,4 +53,5 @@ setup_players <- function() {
   return(scores)
 }
 
-scores <- setup_players()
+# Test
+# scores <- setup_players()
