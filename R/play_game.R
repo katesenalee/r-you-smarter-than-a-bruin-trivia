@@ -9,6 +9,7 @@ play_game <- function() {
   cat("- On your turn, pick a category and a point value.\n")
   cat("- Answer by typing a, b, c or d.\n")
   cat("- Get it right to earn the points.\n")
+  cat("- Type quit at any point to end the game early.\n")
   cat("- The player with the most points wins!\n\n")
   
   # load questions
@@ -20,10 +21,13 @@ play_game <- function() {
   # set the default current player 
   current_player <- 1
   
+  # track whether a player ended the game early
+  quit_early <- FALSE
+  
   # main loop
   
   # while not all squares are used, the game continues
-  while(!all(tracker)) {
+  while(!all(tracker) && !quit_early) {
     # pull player name 
     player_name <- names(scores)[current_player]
     
@@ -36,6 +40,23 @@ play_game <- function() {
     
     # ask the question, save as result
     result <- ask_question(questions, tracker)
+    
+    # handle a quit request from the player
+    if (isTRUE(result$quit)) {
+      # ask the player to confirm until they type "y" for yes or "n" for no
+      confirm <- ""
+      while (!(confirm %in% c("y", "n"))) {
+        confirm <- tolower(trimws(readline("End the game early? (y/n): ")))
+      }
+      # end the game if they confirmed
+      if (confirm == "y") {
+        quit_early <- TRUE
+        break
+      }
+      # if not, start this player's turn over
+      next
+    }
+
     
     # mark the result as TRUE on the board
     tracker[result$row, result$col] <- TRUE
@@ -52,7 +73,7 @@ play_game <- function() {
     cat("\n", result$explanation, "\n\n", sep = "")
     
     # update score
-    scores <- update_scores(scores, current_player, result$points, correct)
+    scores <- update_scores(scores, player_name, result$points, correct)
     
     # switch player, make sure number of players is not exceeded
     current_player <- current_player %% length(scores) + 1
@@ -61,7 +82,11 @@ play_game <- function() {
   # game finish
   
   # announce game over
-  cat("\nGame over! All questions have been answered.\n")
+  if (quit_early) {
+    cat("\nGame ended early :( Here are the final results.\n")
+  } else {
+    cat("\nGame over! All questions have been answered.\n")
+  }
   
   # save final scores
   final_scores <- sort(scores, decreasing = TRUE)
