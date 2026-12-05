@@ -49,7 +49,7 @@ play_game <- function() {
       cat("Incorrect :( The correct answer was (", result$answer, "). +0 points.\n", sep = "")
     }
     # print fun fact
-    cat("\n", result$explanation, "\n", sep = "")
+    cat("\n", result$explanation, "\n\n", sep = "")
     
     # update score
     scores <- update_scores(scores, current_player, result$points, correct)
