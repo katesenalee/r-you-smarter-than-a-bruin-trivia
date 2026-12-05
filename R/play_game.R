@@ -28,7 +28,7 @@ play_game <- function() {
     player_name <- names(scores)[current_player]
     
     # print player turn message
-    cat(player_name, "'s turn!\n", sep = "")
+    cat(player_name, "'s turn!\n\n", sep = "")
     
     # show the board and the scores 
     show_board(tracker)
