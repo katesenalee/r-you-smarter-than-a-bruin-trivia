@@ -1,15 +1,6 @@
 play_game <- function() {
   # setup the game
   
-  # load questions
-  questions <- load_questions()
-  # setup players and scores 
-  scores <- setup_players()
-  # setup the 5x5 matrix with no used questions
-  tracker <- matrix(FALSE, nrow = 5, ncol = 5)
-  # set the default current player 
-  current_player <- 1
-  
   # welcome message
   cat("==========================================\n")
   cat("   Welcome to R You Smarter Than a Bruin?\n")
@@ -19,6 +10,16 @@ play_game <- function() {
   cat("- Answer by typing a, b, c or d.\n")
   cat("- Get it right to earn the points.\n")
   cat("- The player with the most points wins!\n\n")
+  
+  
+  # load questions
+  questions <- load_questions()
+  # setup players and scores 
+  scores <- setup_players()
+  # setup the 5x5 matrix with no used questions
+  tracker <- matrix(FALSE, nrow = 5, ncol = 5)
+  # set the default current player 
+  current_player <- 1
   
   # main loop
   
