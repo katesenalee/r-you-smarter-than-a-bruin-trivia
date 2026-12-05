@@ -11,7 +11,6 @@ play_game <- function() {
   cat("- Get it right to earn the points.\n")
   cat("- The player with the most points wins!\n\n")
   
-  
   # load questions
   questions <- load_questions()
   # setup players and scores 
