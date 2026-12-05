@@ -10,6 +10,16 @@ play_game <- function() {
   # set the default current player 
   current_player <- 1
   
+  # welcome message
+  cat("==========================================\n")
+  cat("   Welcome to R You Smarter Than a Bruin?\n")
+  cat("==========================================\n")
+  cat("Answer UCLA trivia across 5 categories!\n")
+  cat("- On your turn, pick a category and a point value.\n")
+  cat("- Answer by typing a, b, c or d.\n")
+  cat("- Get it right to earn the points.\n")
+  cat("- The player with the most points wins!\n\n")
+  
   # main loop
   
   # while not all squares are used, the game continues
